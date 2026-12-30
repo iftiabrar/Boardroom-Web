@@ -24,3 +24,12 @@ async function RoomFrame({ children, params }: Props) {
     </RoomProvider>
   );
 }
+
+export function useRoom() {
+  const room = useContext(RoomContext);
+  if (!room) throw new Error("useRoom only works inside /rooms/[id]");
+  return {
+    ...room,
+    canEdit: room.my_role === "owner" || room.my_role === "editor",
+  };
+}
