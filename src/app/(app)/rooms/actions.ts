@@ -23,5 +23,5 @@ export async function createRoom(
     if (e instanceof ApiError) return { error: e.message };
     throw e;
   }
-  redirect("/rooms/" + room.id); // must stay outside the try block
+  redirect("/rooms/" + room.id); 
 }
